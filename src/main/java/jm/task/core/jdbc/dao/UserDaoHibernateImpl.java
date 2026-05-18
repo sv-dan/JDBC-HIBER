@@ -20,10 +20,10 @@ public class UserDaoHibernateImpl implements UserDao {
     public void createUsersTable() {
         try (Session session = Util.getSessionFactory().openSession()) {
             session.beginTransaction();
-            session.createSQLQuery(SQLqueries.CREATE_TABLE).executeUpdate();
+            session.createNativeQuery(SQLqueries.CREATE_TABLE).executeUpdate();
             session.getTransaction().commit();
             log.info("Таблица успешно создана");
-        } catch (Exception e) {
+        } catch (CustomException e) {
             log.error("Ошибка создания таблицы: {}", e.getMessage());
             throw new CustomException(e.getMessage());
         }
@@ -33,10 +33,10 @@ public class UserDaoHibernateImpl implements UserDao {
     public void dropUsersTable() {
         try (Session session = Util.getSessionFactory().openSession()) {
             session.beginTransaction();
-            session.createSQLQuery("DROP TABLE IF EXISTS users").executeUpdate();
+            session.createSQLQuery(SQLqueries.DROP_TABLE).executeUpdate();
             session.getTransaction().commit();
             log.info("Таблица успешно удалена");
-        } catch (Exception e) {
+        } catch (CustomException e) {
             throw new CustomException(e.getMessage());
         }
     }
@@ -49,7 +49,7 @@ public class UserDaoHibernateImpl implements UserDao {
             session.save(user);
             tx.commit();
             log.info("User с именем {} добавлен в базу данных с id {}", name, user.getId());
-        } catch (Exception e) {
+        } catch (CustomException e) {
             log.error("Ошибка при сохранении пользователя: {}", e.getMessage());
             throw new CustomException(e.getMessage());
         }
@@ -60,10 +60,13 @@ public class UserDaoHibernateImpl implements UserDao {
         try (Session session = Util.getSessionFactory().openSession()) {
             session.beginTransaction();
             User user = session.get(User.class, id);
+            if (user == null) {
+                throw new CustomException("Пользователь с id " + id + " не найден");
+            }
             session.delete(user);
             session.getTransaction().commit();
             log.info("Пользователь с id {} был успешно удален", id);
-        } catch (Exception exception) {
+        } catch (CustomException exception) {
             throw new CustomException(exception.getMessage());
         }
 
@@ -77,7 +80,7 @@ public class UserDaoHibernateImpl implements UserDao {
             for (User user : users) {
                 log.info("Пользователь: {}", user);
             }
-        } catch (Exception e) {
+        } catch (CustomException e) {
             throw new CustomException(e.getMessage());
         }
         return users;
@@ -90,7 +93,7 @@ public class UserDaoHibernateImpl implements UserDao {
             session.createSQLQuery("TRUNCATE TABLE users RESTART IDENTITY").executeUpdate();
             session.getTransaction().commit();
             log.info("Таблица успешно очищена");
-        } catch (Exception e) {
+        } catch (CustomException e) {
             throw new CustomException(e.getMessage());
         }
     }

@@ -44,7 +44,7 @@ public class Util {
                 configuration.setProperty("hibernate.connection.username", PropertiesUtil.get(USER_KEY));
                 configuration.setProperty("hibernate.connection.password", PropertiesUtil.get(PASSWORD_KEY));
                 configuration.setProperty("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
-                configuration.setProperty("hibernate.hbm2ddl.auto", "create");
+                configuration.setProperty("hibernate.hbm2ddl.auto", "none");
                 configuration.setProperty("hibernate.show_sql", "true");
                 configuration.setProperty("hibernate.default_schema", "public");
                 configuration.setProperty("hibernate.physical_naming_strategy", "org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl");
@@ -57,7 +57,6 @@ public class Util {
                 log.error("sessionFactory для Hibernate не добавлена");
                 throw new CustomException(e.getMessage());
             }
-            return sessionFactory;
         }
         return sessionFactory;
     }
