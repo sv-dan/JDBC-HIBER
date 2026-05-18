@@ -16,7 +16,7 @@ public final class PropertiesUtil {
         loadProperties();
     }
 
-    public static void loadProperties() {
+    private static void loadProperties() {
         try {
             InputStream inputStream = PropertiesUtil.class.getClassLoader().getResourceAsStream("application.properties");
             PROPERTIES.load(inputStream);

@@ -5,8 +5,8 @@ public class SQLqueries {
     public static final String CREATE_TABLE = """
             CREATE TABLE IF NOT EXISTS users(
             id SERIAL PRIMARY KEY,
-            name VARCHAR,
-            last_name VARCHAR,
+            name VARCHAR(50),
+            last_name VARCHAR(50),
             age SMALLINT
             )
             """;
